@@ -1,0 +1,359 @@
+{
+  "info": {
+    "name": "User Management API - MERN Stack",
+    "description": "Complete CRUD operations for User Management System using MongoDB, Express, React, Node.js",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "12345678"
+  },
+  "item": [
+    {
+      "name": "Create User",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"John Doe\",\n  \"email\": \"john.doe@example.com\",\n  \"age\": 28,\n  \"phone\": \"9876543210\",\n  \"address\": \"123 Main Street, New York, NY 10001\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:5000/api/users/create",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "5000",
+          "path": [
+            "api",
+            "users",
+            "create"
+          ]
+        },
+        "description": "Create a new user in the database. All fields except 'address' are required."
+      },
+      "response": []
+    },
+    {
+      "name": "Get All Users",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:5000/api/users/getAll",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "5000",
+          "path": [
+            "api",
+            "users",
+            "getAll"
+          ]
+        },
+        "description": "Retrieve all active users from the database."
+      },
+      "response": []
+    },
+    {
+      "name": "Get User By ID",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:5000/api/users/getById/YOUR_USER_ID_HERE",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "5000",
+          "path": [
+            "api",
+            "users",
+            "getById",
+            "YOUR_USER_ID_HERE"
+          ]
+        },
+        "description": "Retrieve a specific user by their MongoDB ObjectId. Replace 'YOUR_USER_ID_HERE' with actual user ID from database."
+      },
+      "response": []
+    },
+    {
+      "name": "Update User",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"John Updated Doe\",\n  \"email\": \"john.updated@example.com\",\n  \"age\": 30,\n  \"phone\": \"9999999999\",\n  \"address\": \"456 New Street, Los Angeles, CA 90001\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:5000/api/users/update/YOUR_USER_ID_HERE",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "5000",
+          "path": [
+            "api",
+            "users",
+            "update",
+            "YOUR_USER_ID_HERE"
+          ]
+        },
+        "description": "Update an existing user. Replace 'YOUR_USER_ID_HERE' with actual user ID. You can send partial data (only fields you want to update)."
+      },
+      "response": []
+    },
+    {
+      "name": "Delete User",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:5000/api/users/delete/YOUR_USER_ID_HERE",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "5000",
+          "path": [
+            "api",
+            "users",
+            "delete",
+            "YOUR_USER_ID_HERE"
+          ]
+        },
+        "description": "Delete a user from the database. Replace 'YOUR_USER_ID_HERE' with actual user ID."
+      },
+      "response": []
+    },
+    {
+      "name": "Health Check",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:5000/",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "5000",
+          "path": [
+            ""
+          ]
+        },
+        "description": "Check if the API server is running properly."
+      },
+      "response": []
+    },
+    {
+      "name": "Create User - Validation Error (Missing Fields)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Test User\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:5000/api/users/create",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "5000",
+          "path": [
+            "api",
+            "users",
+            "create"
+          ]
+        },
+        "description": "Test validation: This will fail because required fields (email, age, phone) are missing."
+      },
+      "response": []
+    },
+    {
+      "name": "Create User - Invalid Email",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Test User\",\n  \"email\": \"invalid-email\",\n  \"age\": 25,\n  \"phone\": \"9876543210\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:5000/api/users/create",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "5000",
+          "path": [
+            "api",
+            "users",
+            "create"
+          ]
+        },
+        "description": "Test validation: This will fail because email format is invalid."
+      },
+      "response": []
+    },
+    {
+      "name": "Create User - Invalid Phone",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Test User\",\n  \"email\": \"test@example.com\",\n  \"age\": 25,\n  \"phone\": \"123\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:5000/api/users/create",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "5000",
+          "path": [
+            "api",
+            "users",
+            "create"
+          ]
+        },
+        "description": "Test validation: This will fail because phone number is not 10 digits."
+      },
+      "response": []
+    },
+    {
+      "name": "Create User - Age Out of Range",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Test User\",\n  \"email\": \"test@example.com\",\n  \"age\": 150,\n  \"phone\": \"9876543210\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:5000/api/users/create",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "5000",
+          "path": [
+            "api",
+            "users",
+            "create"
+          ]
+        },
+        "description": "Test validation: This will fail because age exceeds maximum limit of 120."
+      },
+      "response": []
+    },
+    {
+      "name": "Update User - Partial Update",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Only Name Updated\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:5000/api/users/update/YOUR_USER_ID_HERE",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "5000",
+          "path": [
+            "api",
+            "users",
+            "update",
+            "YOUR_USER_ID_HERE"
+          ]
+        },
+        "description": "Test partial update: Update only the name field, other fields remain unchanged."
+      },
+      "response": []
+    },
+    {
+      "name": "Get User - Invalid ID Format",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:5000/api/users/getById/invalid-id-123",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "5000",
+          "path": [
+            "api",
+            "users",
+            "getById",
+            "invalid-id-123"
+          ]
+        },
+        "description": "Test validation: This will fail because ID format is invalid (not a valid MongoDB ObjectId)."
+      },
+      "response": []
+    }
+  ],
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:5000",
+      "type": "string"
+    },
+    {
+      "key": "user_id",
+      "value": "YOUR_USER_ID_HERE",
+      "type": "string"
+    }
+  ]
+}
